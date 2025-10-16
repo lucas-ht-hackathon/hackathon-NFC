@@ -1,0 +1,9 @@
+# docker files
+Dockerfile
+.dockerignore
+
+# node modules
+node_modules
+
+# build files
+.next
