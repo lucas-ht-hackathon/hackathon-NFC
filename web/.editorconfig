@@ -1,0 +1,8 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
+# top-most EditorConfig file
+root = false
+
+[*.{js,ts,tsx,jsx,html,css,scss,json,yml,yaml}]
+indent_style = space
+indent_size = 2
