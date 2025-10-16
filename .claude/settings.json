@@ -1,0 +1,16 @@
+{
+  "project": {
+    "name": "TICFE Tax Reimbursement SaaS",
+    "description": "SaaS platform to help French corporations declare information to DGFIP for TICFE tax reimbursement"
+  },
+  "services": {
+    "document-storage": {
+      "description": "Store necessary documents for declaration filling",
+      "status": "planned"
+    },
+    "corporation-info-retriever": {
+      "description": "Retrieve corporation information using SIRET/SIREN via government API",
+      "status": "planned"
+    }
+  }
+}
