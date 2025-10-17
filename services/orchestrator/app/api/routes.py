@@ -4,7 +4,7 @@ import logging
 
 from fastapi import APIRouter, HTTPException, status
 
-from ..clients.service_clients import ExtractionClient, LegalInfoClient
+from ..clients import service_clients
 from ..models.schemas import ProcessRequest, ProcessResponse
 from ..services.transformer import transform_data
 
@@ -33,12 +33,10 @@ async def process_data(request: ProcessRequest) -> ProcessResponse:
 
     try:
         # Step 1: Get legal information
-        legal_client = LegalInfoClient()
-        legal_info = await legal_client.get_company_info(request.siren)
+        legal_info = await service_clients.get_company_info(request.siren)
 
         # Step 2: Extract document information
-        extraction_client = ExtractionClient()
-        extraction_data = await extraction_client.extract_documents(request.directory)
+        extraction_data = await service_clients.extract_documents(request.directory)
 
         # Check if extraction was successful
         if not extraction_data.get("success", False):
@@ -50,10 +48,16 @@ async def process_data(request: ProcessRequest) -> ProcessResponse:
         # Step 3: Transform data
         transformed_data = transform_data(legal_info, extraction_data)
 
+        # Step 4: Fill PDF document with transformed data
+        filled_document = await service_clients.fill_document(
+            transformed_data.model_dump()
+        )
+
         return ProcessResponse(
             success=True,
-            message="Data processed successfully",
+            message="Data processed and document filled successfully",
             data=transformed_data,
+            filled_document=filled_document,
             raw_legal_info=legal_info,
             raw_extraction=extraction_data,
         )

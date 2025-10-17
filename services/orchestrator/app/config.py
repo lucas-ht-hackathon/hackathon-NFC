@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     # Service URLs
     legal_info_service_url: str = "http://legal-information-retrieval:8000"
     extraction_service_url: str = "http://information-extractor:8000"
+    document_filler_service_url: str = "http://document-filler:8000"
 
 
 settings = Settings()
