@@ -121,6 +121,8 @@ services:
       sleep 5;
       /usr/bin/mc alias set dockerminio http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD};
       /usr/bin/mc mb dockerminio/documents;
+      /usr/bin/mc mb dockerminio/templates;
+      /usr/bin/mc mb dockerminio/generated;
       exit 0;
       "
     restart: on-failure
