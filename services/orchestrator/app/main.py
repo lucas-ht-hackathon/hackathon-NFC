@@ -21,7 +21,6 @@ logger = logging.getLogger(__name__)
 class GenerateRequest(BaseModel):
     """Request model for document generation."""
 
-    siren: str = Field(..., description="SIREN number (9 digits)")
     directory: str = Field(default="", description="Directory path for document extraction")
 
 
@@ -32,7 +31,6 @@ class GenerateResponse(BaseModel):
     message: str = Field(..., description="Status message")
     data: dict | None = Field(None, description="Transformed data with renamed fields")
     filled_document: dict | None = Field(None, description="Document filler response")
-    raw_legal_info: dict | None = Field(None, description="Raw legal information")
     raw_extraction: dict | None = Field(None, description="Raw extraction data")
 
 
@@ -81,12 +79,9 @@ async def generate_document(request: GenerateRequest) -> GenerateResponse:
     Returns:
         GenerateResponse with all processed data and filled document
     """
-    logger.info(f"Starting document generation for SIREN: {request.siren}, directory: {request.directory}")
+    logger.info(f"Starting document generation for  directory: {request.directory}")
 
     try:
-        # Step 1: Get legal information
-        legal_info = await service_clients.get_company_info(request.siren)
-        logger.info("Legal information retrieved successfully")
 
         # Step 2: Extract document information
         extraction_data = await service_clients.extract_documents(request.directory)
@@ -100,7 +95,7 @@ async def generate_document(request: GenerateRequest) -> GenerateResponse:
             )
 
         # Step 3: Transform data
-        transformed_data = transform_data(legal_info, extraction_data)
+        transformed_data = transform_data(extraction_data)
         logger.info("Data transformation completed")
 
         # Step 4: Fill PDF document
@@ -114,7 +109,6 @@ async def generate_document(request: GenerateRequest) -> GenerateResponse:
             message="Document generated successfully",
             data=transformed_data.model_dump(),
             filled_document=filled_document,
-            raw_legal_info=legal_info,
             raw_extraction=extraction_data,
         )
 

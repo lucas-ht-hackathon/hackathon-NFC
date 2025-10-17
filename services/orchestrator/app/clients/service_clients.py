@@ -51,7 +51,7 @@ async def extract_documents(directory: str = "") -> dict:
     async with httpx.AsyncClient() as client:
         logger.info(f"Calling extraction service: {url} with directory: {directory}")
         response = await client.post(
-            url, json={"directory": directory}, timeout=120.0  # Longer timeout for extraction
+            url, json={"directory": directory}, timeout=900.0  # Longer timeout for extraction
         )
         response.raise_for_status()
         data = response.json()

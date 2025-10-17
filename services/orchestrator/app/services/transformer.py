@@ -7,7 +7,7 @@ from ..models.schemas import TransformedData
 logger = logging.getLogger(__name__)
 
 
-def transform_data(legal_info: dict, extraction_data: dict) -> TransformedData:
+def transform_data(extraction_data: dict) -> TransformedData:
     """
     Transform data from both services into the final format.
 
@@ -19,14 +19,14 @@ def transform_data(legal_info: dict, extraction_data: dict) -> TransformedData:
         TransformedData with renamed fields
     """
     logger.info("Transforming data from both services")
+    extraction = extraction_data.get("data", {})
 
     # Extract values from legal info
-    raison_sociale = legal_info.get("raison_sociale", "")
-    siren = legal_info.get("siren", "")
-    address = legal_info.get("address", "")
+    raison_sociale = extraction.get("name", "")
+    siren = extraction.get("siren", "")
+    address = extraction.get("address", "")
 
     # Extract values from extraction data (nested in 'data' field)
-    extraction = extraction_data.get("data", {})
 
     end_of_year = extraction.get("end_of_year_concerned")
     pdl_number = extraction.get("pdl_number")

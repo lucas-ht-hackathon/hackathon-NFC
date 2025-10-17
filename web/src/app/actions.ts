@@ -138,13 +138,13 @@ export async function createTicfeDocument(userId: string) {
     }
 
     // Call the generate API endpoint
-    const response = await fetch("http://example:8000/generate", {
+    const response = await fetch("http://orchestrator:8000/generate", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        userId: userId,
+        path: userId,
       }),
     });
 
