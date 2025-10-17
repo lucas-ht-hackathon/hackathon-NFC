@@ -1,12 +1,6 @@
 import { UploadForm } from "@/components/upload-form";
-import { FileList } from "@/components/file-list";
-import { auth } from "@/auth";
-import { getUserFiles } from "@/app/actions";
 
-export default async function Home() {
-  const session = await auth();
-  const filesResult = await getUserFiles();
-
+export default function Home() {
   return (
     <div className="min-h-screen p-8 pb-20 sm:p-20">
       <div className="container mx-auto max-w-4xl">
@@ -21,7 +15,6 @@ export default async function Home() {
           </div>
           <div className="space-y-8">
             <UploadForm />
-            {filesResult.success && <FileList files={filesResult.files} />}
           </div>
         </main>
       </div>

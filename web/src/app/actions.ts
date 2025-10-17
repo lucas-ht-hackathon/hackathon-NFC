@@ -35,7 +35,7 @@ export async function uploadFiles(formData: FormData) {
         const { path, storedName } = await uploadUserFile(
           session.user.id,
           file,
-          fileName
+          fileName,
         );
 
         // Save file metadata to database
@@ -108,9 +108,11 @@ export async function deleteFile(fileId: string) {
       return { success: false, error: "File not found or unauthorized" };
     }
 
-    // Delete from MinIO
+    // Delete from MinIO - extract filename from path (format: users/{userId}/{filename})
     const { deleteUserFile } = await import("@/lib/minio");
-    await deleteUserFile(session.user.id, file.storedName);
+    const pathParts = file.path.split("/");
+    const fileName = pathParts[pathParts.length - 1];
+    await deleteUserFile(session.user.id, fileName);
 
     // Delete from database
     await prisma.file.delete({
@@ -123,6 +125,66 @@ export async function deleteFile(fileId: string) {
     return {
       success: false,
       error: error instanceof Error ? error.message : "Failed to delete file",
+    };
+  }
+}
+
+export async function createTicfeDocument(userId: string) {
+  try {
+    const session = await auth();
+
+    if (!session?.user?.id || session.user.id !== userId) {
+      return { success: false, error: "Unauthorized" };
+    }
+
+    // Call the generate API endpoint
+    const response = await fetch("http://example:8000/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId: userId,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      return {
+        success: false,
+        error: `Generation failed: ${errorText}`,
+      };
+    }
+
+    const data = await response.json();
+
+    if (!data.path) {
+      return {
+        success: false,
+        error: "No file path returned from generation service",
+      };
+    }
+
+    // Save the generated file path to database using GeneratedFile model
+    await prisma.generatedFile.create({
+      data: {
+        userId: session.user.id,
+        path: data.path,
+      },
+    });
+
+    return {
+      success: true,
+      message: "TICFE document created successfully",
+      path: data.path,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Failed to create TICFE document",
     };
   }
 }
