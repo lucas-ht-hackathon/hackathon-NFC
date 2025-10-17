@@ -22,3 +22,48 @@ export async function ensureBucketExists() {
 		throw error;
 	}
 }
+
+export function getUserFilePath(userId: string, fileName: string): string {
+	return `users/${userId}/${fileName}`;
+}
+
+export async function uploadUserFile(
+	userId: string,
+	file: File,
+	fileName: string
+): Promise<{ path: string; storedName: string }> {
+	const arrayBuffer = await file.arrayBuffer();
+	const buffer = Buffer.from(arrayBuffer);
+	const path = getUserFilePath(userId, fileName);
+
+	await minioClient.putObject(BUCKET_NAME, path, buffer, buffer.length, {
+		"Content-Type": file.type,
+		"X-Original-Filename": file.name,
+		"X-User-Id": userId,
+	});
+
+	return { path, storedName: fileName };
+}
+
+export async function listUserFiles(userId: string): Promise<string[]> {
+	const prefix = `users/${userId}/`;
+	const files: string[] = [];
+
+	return new Promise((resolve, reject) => {
+		const stream = minioClient.listObjectsV2(BUCKET_NAME, prefix, true);
+
+		stream.on("data", (obj) => {
+			if (obj.name) {
+				files.push(obj.name);
+			}
+		});
+
+		stream.on("error", (err) => reject(err));
+		stream.on("end", () => resolve(files));
+	});
+}
+
+export async function deleteUserFile(userId: string, fileName: string): Promise<void> {
+	const path = getUserFilePath(userId, fileName);
+	await minioClient.removeObject(BUCKET_NAME, path);
+}

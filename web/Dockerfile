@@ -20,6 +20,10 @@ RUN chown nextjs:nodejs .next
 COPY --from=deps --chown=nextjs:nodejs /app/node_modules ./node_modules
 COPY --chown=nextjs:nodejs . .
 
+# Generate Prisma Client
+RUN npm run db:generate
+
 USER nextjs
 
-CMD [ "npm", "run", "dev" ]
+# Run migrations and seed, then start dev server
+CMD sh -c "npm run db:migrate && npm run db:seed && npm run dev"

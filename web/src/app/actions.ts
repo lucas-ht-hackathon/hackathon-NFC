@@ -1,9 +1,17 @@
 "use server";
 
-import { minioClient, BUCKET_NAME, ensureBucketExists } from "@/lib/minio";
+import { ensureBucketExists, uploadUserFile } from "@/lib/minio";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
 
 export async function uploadFiles(formData: FormData) {
   try {
+    const session = await auth();
+
+    if (!session?.user?.id) {
+      return { success: false, error: "Unauthorized - please sign in" };
+    }
+
     const files = formData.getAll("files");
 
     if (!files || files.length === 0) {
@@ -17,27 +25,30 @@ export async function uploadFiles(formData: FormData) {
 
     for (const file of files) {
       if (file instanceof File) {
-        // Convert File to Buffer
-        const arrayBuffer = await file.arrayBuffer();
-        const buffer = Buffer.from(arrayBuffer);
-
         // Generate unique filename to avoid collisions
         const timestamp = Date.now();
         const randomString = Math.random().toString(36).substring(2, 15);
         const fileExtension = file.name.split(".").pop();
         const fileName = `${timestamp}-${randomString}.${fileExtension}`;
 
-        // Upload to MinIO
-        await minioClient.putObject(
-          BUCKET_NAME,
-          fileName,
-          buffer,
-          buffer.length,
-          {
-            "Content-Type": file.type,
-            "X-Original-Filename": file.name,
-          },
+        // Upload to MinIO with user-specific path
+        const { path, storedName } = await uploadUserFile(
+          session.user.id,
+          file,
+          fileName
         );
+
+        // Save file metadata to database
+        await prisma.file.create({
+          data: {
+            userId: session.user.id,
+            originalName: file.name,
+            storedName,
+            size: file.size,
+            mimeType: file.type,
+            path,
+          },
+        });
 
         uploadedFiles.push({
           name: file.name,
@@ -58,6 +69,64 @@ export async function uploadFiles(formData: FormData) {
     return {
       success: false,
       error: error instanceof Error ? error.message : "Upload failed",
+    };
+  }
+}
+
+export async function getUserFiles() {
+  try {
+    const session = await auth();
+
+    if (!session?.user?.id) {
+      return { success: false, error: "Unauthorized" };
+    }
+
+    const files = await prisma.file.findMany({
+      where: { userId: session.user.id },
+      orderBy: { createdAt: "desc" },
+    });
+
+    return { success: true, files };
+  } catch (error) {
+    console.error("Error fetching files:", error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Failed to fetch files",
+    };
+  }
+}
+
+export async function deleteFile(fileId: string) {
+  try {
+    const session = await auth();
+
+    if (!session?.user?.id) {
+      return { success: false, error: "Unauthorized" };
+    }
+
+    const file = await prisma.file.findUnique({
+      where: { id: fileId },
+    });
+
+    if (!file || file.userId !== session.user.id) {
+      return { success: false, error: "File not found or unauthorized" };
+    }
+
+    // Delete from MinIO
+    const { deleteUserFile } = await import("@/lib/minio");
+    await deleteUserFile(session.user.id, file.storedName);
+
+    // Delete from database
+    await prisma.file.delete({
+      where: { id: fileId },
+    });
+
+    return { success: true, message: "File deleted successfully" };
+  } catch (error) {
+    console.error("Error deleting file:", error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Failed to delete file",
     };
   }
 }
