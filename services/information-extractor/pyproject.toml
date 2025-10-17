@@ -1,0 +1,65 @@
+[project]
+name = "extractor"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.119.0",
+    "minio>=7.2.18",
+    "openai>=2.4.0",
+    "pdfplumber>=0.11.7",
+    "pydantic>=2.12.2",
+    "pymongo>=4.15.3",
+    "uvicorn>=0.37.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.1",
+]
+
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # Pyflakes
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "I",    # isort
+    "TCH",  # flake8-type-checking
+    "ANN",  # flake8-annotations
+    "UP",   # pyupgrade (modernize code)
+    "SIM",  # flake8-simplify
+    "RET",  # flake8-return
+    "PTH",  # flake8-use-pathlib
+    "RUF",  # Ruff-specific rules
+    "PERF", # Performance anti-patterns
+]
+ignore = [
+    "ANN401", # Dynamically typed expressions (Any) are disallowed
+    "E501",   # Line too long (handled by formatter)
+]
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.lint.per-file-ignores]
+"example/*.py" = [
+    "ANN",     # Don't require annotations in examples
+    "T201",    # Allow print statements in examples
+    "INP001",  # Examples don't need __init__.py
+    "PLR2004", # Allow magic values in examples
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fortytwo"]
+lines-after-imports = 2
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
