@@ -25,13 +25,17 @@ export default function TICFECalculator() {
   const [consoMWh, setConsoMWh] = useState<number>(0);
   const [valeurAjoutee, setValeurAjoutee] = useState<number>(0);
   const [tauxHoraireAdmin, setTauxHoraireAdmin] = useState<number>(50);
+  const [profilTarif, setProfilTarif] = useState<string>("jaune-vert"); // Type de profil tarifaire
   
   // Paramètres réglables
   const [seuilEligibilite, setSeuilEligibilite] = useState<number>(0.5);
   const [seuilGainNet, setSeuilGainNet] = useState<number>(500);
   
-  // Tarifs TICFE (€/MWh)
-  const PRIX_TICFE_PLEIN = 22.5;
+  // Tarifs TICFE (€/MWh) - Depuis le 1er février 2024
+  const TARIFS_TICFE = {
+    "jaune-vert": 20.5,  // Tarif Jaune et Tarif Vert
+    "bleu": 21,          // TPE Tarif Bleu
+  };
   const PRIX_TICFE_REDUIT = 0.5;
   
   // Résultat du calcul
@@ -57,7 +61,8 @@ export default function TICFECalculator() {
       return;
     }
 
-    const ticfePlein = consoMWh * PRIX_TICFE_PLEIN;
+    const prixTICFEPlein = TARIFS_TICFE[profilTarif as keyof typeof TARIFS_TICFE];
+    const ticfePlein = consoMWh * prixTICFEPlein;
     const ticfeReduit = consoMWh * PRIX_TICFE_REDUIT;
     const economie = ticfePlein - ticfeReduit;
     const ratioTICFESurVA = (ticfePlein / valeurAjoutee) * 100;
@@ -77,7 +82,7 @@ export default function TICFECalculator() {
     const calculationResult: CalculationResult = {
       secteur,
       consoMWh,
-      prixTICFEPlein: PRIX_TICFE_PLEIN,
+      prixTICFEPlein: prixTICFEPlein,
       prixTICFEReduit: PRIX_TICFE_REDUIT,
       valeurAjoutee,
       ticfePlein,
@@ -125,6 +130,22 @@ export default function TICFECalculator() {
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Estimez votre éligibilité au taux réduit de la Taxe Intérieure sur la Consommation Finale d&apos;Électricité
           </p>
+          
+          {/* Liens utiles */}
+          <div className="flex flex-wrap justify-center gap-4 mt-6">
+            <a
+              href="/guide-cerfa"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white border-2 border-blue-300 text-blue-700 font-semibold rounded-lg hover:bg-blue-50 transition shadow-sm"
+            >
+              📄 Guide CERFA 3310 TICSD
+            </a>
+            <a
+              href="/"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition shadow-sm"
+            >
+              🏠 Accueil
+            </a>
+          </div>
         </header>
 
         {/* Zone de paramètres globaux */}
@@ -176,6 +197,24 @@ export default function TICFECalculator() {
             </h2>
 
             <div className="space-y-6">
+              {/* Profil tarifaire */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Profil tarifaire électrique
+                </label>
+                <select
+                  value={profilTarif}
+                  onChange={(e) => setProfilTarif(e.target.value)}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                >
+                  <option value="jaune-vert">Tarif Jaune/Vert (PME/Industrie) - 20,5 €/MWh</option>
+                  <option value="bleu">Tarif Bleu (TPE) - 21 €/MWh</option>
+                </select>
+                <p className="text-xs text-gray-500 mt-1">
+                  ℹ️ Tarifs en vigueur depuis le 1er février 2024
+                </p>
+              </div>
+
               {/* Secteur d'activité */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
@@ -419,8 +458,9 @@ export default function TICFECalculator() {
               </h3>
               <p>
                 La Taxe Intérieure sur la Consommation Finale d&apos;Électricité est
-                une taxe prélevée sur l&apos;électricité consommée en France. Le taux
-                plein est de <strong>22,5 €/MWh</strong>.
+                une taxe prélevée sur l&apos;électricité consommée en France. Depuis le 
+                1er février 2024, les taux sont de <strong>20,5 €/MWh</strong> (Tarif Jaune/Vert) 
+                et <strong>21 €/MWh</strong> (Tarif Bleu TPE).
               </p>
             </div>
             <div>
@@ -431,6 +471,15 @@ export default function TICFECalculator() {
                 Les entreprises électro-intensives dont le coût de
                 l&apos;électricité représente au moins <strong>0,5%</strong> de leur
                 valeur ajoutée. Le taux réduit est de <strong>0,5 €/MWh</strong>.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-bold text-gray-900 mb-2">
+                Profils tarifaires
+              </h3>
+              <p>
+                <strong>Tarif Bleu</strong> : TPE, petites entreprises (puissance &lt; 36 kVA)<br />
+                <strong>Tarif Jaune/Vert</strong> : PME et industries (puissance &gt; 36 kVA)
               </p>
             </div>
             <div>
