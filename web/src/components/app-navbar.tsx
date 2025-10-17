@@ -23,16 +23,20 @@ export function AppNavbar() {
   const navigationLinks: Navbar01NavLink[] = useMemo(() => {
     const links: Navbar01NavLink[] = [
       { href: "/", label: "Home", active: pathname === "/" },
-      { href: "/guide", label: "Guide", active: pathname === "/guide" },
+      { href: "/guide-cerfa", label: "Guide", active: pathname === "/guide" },
       {
         href: "/calculator",
         label: "Calculator",
         active: pathname === "/calculator",
       },
     ];
-
-    // Only add Documents link if user is authenticated
     if (session) {
+      links.push({
+        href: "/me/ticfe",
+        label: "TICFE",
+        active: pathname === "/me/ticfe",
+      });
+
       links.push({
         href: "/me/upload",
         label: "Uploads",
@@ -40,9 +44,9 @@ export function AppNavbar() {
       });
 
       links.push({
-        href: "/me/history",
-        label: "History",
-        active: pathname === "/me/history",
+        href: "/me/documents",
+        label: "Documents",
+        active: pathname === "/me/documents",
       });
     }
 

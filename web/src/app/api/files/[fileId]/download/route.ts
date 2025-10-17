@@ -1,0 +1,65 @@
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
+import { getFileStream, getFileStat } from "@/lib/minio";
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+
+export async function GET(
+  _request: NextRequest,
+  { params }: { params: Promise<{ fileId: string }> },
+) {
+  try {
+    const session = await auth();
+
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const { fileId } = await params;
+
+    // Get file metadata from database
+    const file = await prisma.file.findUnique({
+      where: { id: fileId },
+    });
+
+    if (!file || file.userId !== session.user.id) {
+      return NextResponse.json({ error: "File not found" }, { status: 404 });
+    }
+
+    // Get file from MinIO
+    const stream = await getFileStream(file.path);
+    const stat = await getFileStat(file.path);
+
+    // Extract filename from path
+    const pathParts = file.path.split("/");
+    const fileName = pathParts[pathParts.length - 1];
+
+    // Convert stream to web stream
+    const readableStream = new ReadableStream({
+      async start(controller) {
+        stream.on("data", (chunk: Buffer) => {
+          controller.enqueue(new Uint8Array(chunk));
+        });
+        stream.on("end", () => {
+          controller.close();
+        });
+        stream.on("error", (error) => {
+          controller.error(error);
+        });
+      },
+    });
+
+    return new NextResponse(readableStream, {
+      headers: {
+        "Content-Type": stat.metaData["content-type"] || "application/pdf",
+        "Content-Disposition": `attachment; filename="${fileName}"`,
+        "Content-Length": stat.size.toString(),
+      },
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Download failed" },
+      { status: 500 },
+    );
+  }
+}

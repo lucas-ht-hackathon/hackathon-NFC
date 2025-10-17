@@ -13,17 +13,11 @@ WORKDIR /app
 
 ENV NODE_ENV development
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
-RUN mkdir .next
-RUN chown nextjs:nodejs .next
-
-COPY --from=deps --chown=nextjs:nodejs /app/node_modules ./node_modules
-COPY --chown=nextjs:nodejs . .
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
 
 RUN npx prisma generate
 
-USER nextjs
+# USER nextjs
 
 CMD [ "npm", "run", "dev" ]
