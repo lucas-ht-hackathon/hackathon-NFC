@@ -35,5 +35,6 @@ class ProcessResponse(BaseModel):
     success: bool = Field(..., description="Whether the processing was successful")
     message: str | None = Field(None, description="Status or error message")
     data: TransformedData | None = Field(None, description="Transformed data")
+    filled_document: dict | None = Field(None, description="Response from document-filler service")
     raw_legal_info: dict | None = Field(None, description="Raw data from legal-information-retrieval")
     raw_extraction: dict | None = Field(None, description="Raw data from information-extractor")

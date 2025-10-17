@@ -42,10 +42,11 @@ services:
       context: services/orchestrator
       dockerfile: Dockerfile
     ports:
-      - "8002:8000"
+      - "8003:8000"
     depends_on:
       - legal-information-retrieval
       - information-extractor
+      - document-filler
 
   web:
     build:

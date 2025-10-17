@@ -4,7 +4,7 @@ import logging
 
 from fastapi import APIRouter, HTTPException, status
 
-from ..clients.service_clients import ExtractionClient, LegalInfoClient
+from ..clients.service_clients import DocumentFillerClient, ExtractionClient, LegalInfoClient
 from ..models.schemas import ProcessRequest, ProcessResponse
 from ..services.transformer import transform_data
 
@@ -50,10 +50,17 @@ async def process_data(request: ProcessRequest) -> ProcessResponse:
         # Step 3: Transform data
         transformed_data = transform_data(legal_info, extraction_data)
 
+        # Step 4: Fill PDF document with transformed data
+        document_filler_client = DocumentFillerClient()
+        filled_document = await document_filler_client.fill_document(
+            transformed_data.model_dump()
+        )
+
         return ProcessResponse(
             success=True,
-            message="Data processed successfully",
+            message="Data processed and document filled successfully",
             data=transformed_data,
+            filled_document=filled_document,
             raw_legal_info=legal_info,
             raw_extraction=extraction_data,
         )

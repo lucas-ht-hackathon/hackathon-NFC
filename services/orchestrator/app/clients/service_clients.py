@@ -69,3 +69,36 @@ class ExtractionClient:
             data = response.json()
             logger.info(f"Extraction data received: {data}")
             return data
+
+
+class DocumentFillerClient:
+    """Client for document-filler service."""
+
+    def __init__(self) -> None:
+        self.base_url = settings.document_filler_service_url
+
+    async def fill_document(self, form_data: dict) -> dict:
+        """
+        Fill PDF form with provided data.
+
+        Args:
+            form_data: Dictionary with field mappings (a1, a2, a3, etc.)
+
+        Returns:
+            Dictionary with filled document information
+
+        Raises:
+            httpx.HTTPError: If the request fails
+        """
+        url = f"{self.base_url}/fill"
+
+        async with httpx.AsyncClient() as client:
+            logger.info(f"Calling document-filler service: {url}")
+            logger.info(f"Form data: {form_data}")
+            response = await client.post(
+                url, json=form_data, timeout=60.0
+            )
+            response.raise_for_status()
+            data = response.json()
+            logger.info(f"Document filled successfully: {data}")
+            return data
