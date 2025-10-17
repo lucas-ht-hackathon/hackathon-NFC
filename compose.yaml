@@ -16,6 +16,15 @@ services:
       - mongo
       - minio
 
+  legal-information-retrieval:
+    build:
+      context: services/legal-information-retrieval
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    environment:
+      - INSEE_API_KEY=${INSEE_API_KEY}
+
   web:
     build:
       context: web
