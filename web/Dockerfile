@@ -22,6 +22,8 @@ RUN chown nextjs:nodejs .next
 COPY --from=deps --chown=nextjs:nodejs /app/node_modules ./node_modules
 COPY --chown=nextjs:nodejs . .
 
+RUN npx prisma generate
+
 USER nextjs
 
 CMD [ "npm", "run", "dev" ]
