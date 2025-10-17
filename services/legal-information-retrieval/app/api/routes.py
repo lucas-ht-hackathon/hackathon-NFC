@@ -1,27 +1,60 @@
 from fastapi import APIRouter, HTTPException, status
 
-from ..models.schemas import CompanyIdentifier, CompanyInfo, ErrorResponse
+from ..models.schemas import (
+    CompanyIdentifier,
+    CompanyInfo,
+    ErrorResponse,
+    SimplifiedCompanyResponse,
+)
 from ..services.insee_client import InseeApiError, InseeClient
 
 
 router = APIRouter(prefix="/api/v1", tags=["companies"])
 
 
+def _format_company_response(company: CompanyInfo) -> SimplifiedCompanyResponse:
+    """Transform full CompanyInfo into simplified response format."""
+    # Combine legal_name and legal_form into raison_sociale
+    raison_sociale = company.legal_name
+    if company.legal_form:
+        raison_sociale = f"{company.legal_name} {company.legal_form}"
+
+    # Format address as a single string
+    address_parts = []
+    if company.address:
+        if company.address.street:
+            address_parts.append(company.address.street)
+        if company.address.postal_code:
+            address_parts.append(company.address.postal_code)
+        if company.address.city:
+            address_parts.append(company.address.city)
+        if company.address.country and company.address.country != "France":
+            address_parts.append(company.address.country)
+
+    address = ", ".join(address_parts) if address_parts else "Address not available"
+
+    return SimplifiedCompanyResponse(
+        raison_sociale=raison_sociale, address=address, siren=company.siren
+    )
+
+
 @router.post(
     "/company",
-    response_model=CompanyInfo,
+    response_model=SimplifiedCompanyResponse,
     responses={
         404: {"model": ErrorResponse, "description": "Company not found"},
         500: {"model": ErrorResponse, "description": "Internal server error"},
     },
     summary="Get company information",
-    description="Retrieve company information using SIRET (14 digits) or SIREN (9 digits)",
+    description="Retrieve simplified company information using SIRET (14 digits) or SIREN (9 digits)",
 )
-async def get_company_info(identifier: CompanyIdentifier) -> CompanyInfo:
+async def get_company_info(identifier: CompanyIdentifier) -> SimplifiedCompanyResponse:
     """
     Retrieve company information from INSEE API.
 
     - **identifier**: SIRET (14 digits) or SIREN (9 digits)
+
+    Returns simplified response with: raison_sociale, address, siren
     """
     insee_client = InseeClient()
 
@@ -32,7 +65,7 @@ async def get_company_info(identifier: CompanyIdentifier) -> CompanyInfo:
         else:  # 14 digits
             company = await insee_client.get_company_by_siret(identifier.identifier)
 
-        return company
+        return _format_company_response(company)
 
     except InseeApiError as e:
         if "not found" in str(e).lower():
@@ -56,19 +89,21 @@ async def get_company_info(identifier: CompanyIdentifier) -> CompanyInfo:
 
 @router.get(
     "/company/{identifier}",
-    response_model=CompanyInfo,
+    response_model=SimplifiedCompanyResponse,
     responses={
         404: {"model": ErrorResponse, "description": "Company not found"},
         500: {"model": ErrorResponse, "description": "Internal server error"},
     },
     summary="Get company information (GET)",
-    description="Retrieve company information using SIRET (14 digits) or SIREN (9 digits) via GET",
+    description="Retrieve simplified company information using SIRET (14 digits) or SIREN (9 digits) via GET",
 )
-async def get_company_info_by_id(identifier: str) -> CompanyInfo:
+async def get_company_info_by_id(identifier: str) -> SimplifiedCompanyResponse:
     """
     Retrieve company information from INSEE API using GET method.
 
     - **identifier**: SIRET (14 digits) or SIREN (9 digits) in URL path
+
+    Returns simplified response with: raison_sociale, address, siren
     """
     # Validate and reuse the POST endpoint logic
     company_id = CompanyIdentifier(identifier=identifier)
