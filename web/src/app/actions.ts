@@ -144,7 +144,7 @@ export async function createTicfeDocument(userId: string) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        path: userId,
+        directory: `users/${userId}/`,
       }),
     });
 
@@ -158,7 +158,16 @@ export async function createTicfeDocument(userId: string) {
 
     const data = await response.json();
 
-    if (!data.path) {
+    if (!data.filled_document?.success) {
+      return {
+        success: false,
+        error: data.filled_document?.message || "Document generation failed",
+      };
+    }
+
+    const filePath = data.filled_document.path;
+
+    if (!filePath) {
       return {
         success: false,
         error: "No file path returned from generation service",
@@ -169,14 +178,14 @@ export async function createTicfeDocument(userId: string) {
     await prisma.generatedFile.create({
       data: {
         userId: session.user.id,
-        path: data.path,
+        path: filePath,
       },
     });
 
     return {
       success: true,
       message: "TICFE document created successfully",
-      path: data.path,
+      path: filePath,
     };
   } catch (error) {
     return {

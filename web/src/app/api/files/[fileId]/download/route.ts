@@ -17,7 +17,6 @@ export async function GET(
 
     const { fileId } = await params;
 
-    // Get file metadata from database
     const file = await prisma.file.findUnique({
       where: { id: fileId },
     });
@@ -57,6 +56,7 @@ export async function GET(
       },
     });
   } catch (error) {
+    console.error("Error downloading file:", error);
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Download failed" },
       { status: 500 },

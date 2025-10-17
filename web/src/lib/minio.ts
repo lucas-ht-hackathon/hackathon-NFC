@@ -66,17 +66,22 @@ export async function listUserFiles(userId: string): Promise<string[]> {
 export async function deleteUserFile(
   userId: string,
   fileName: string,
+  bucketName: string = BUCKET_NAME,
 ): Promise<void> {
   const path = getUserFilePath(userId, fileName);
-  await minioClient.removeObject(BUCKET_NAME, path);
+  await minioClient.removeObject(bucketName, path);
 }
 
 export async function getFileStream(
   path: string,
+  bucketName: string = BUCKET_NAME,
 ): Promise<NodeJS.ReadableStream> {
-  return await minioClient.getObject(BUCKET_NAME, path);
+  return await minioClient.getObject(bucketName, path);
 }
 
-export async function getFileStat(path: string) {
-  return await minioClient.statObject(BUCKET_NAME, path);
+export async function getFileStat(
+  path: string,
+  bucketName: string = BUCKET_NAME,
+) {
+  return await minioClient.statObject(bucketName, path);
 }

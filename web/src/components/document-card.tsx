@@ -42,7 +42,7 @@ export function DocumentCard({
   const [isDeleting, setIsDeleting] = useState(false);
   const router = useRouter();
 
-  const downloadUrl = `/api/files/${file.id}/download`;
+  const downloadUrl = isGenerated ? `/api/files/${file.id}/generated` : `/api/files/${file.id}/download`;
 
   const handleDelete = async () => {
     setIsDeleting(true);
