@@ -42,10 +42,6 @@ export async function uploadFiles(formData: FormData) {
         await prisma.file.create({
           data: {
             userId: session.user.id,
-            originalName: file.name,
-            storedName,
-            size: file.size,
-            mimeType: file.type,
             path,
           },
         });
