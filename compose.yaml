@@ -1,4 +1,16 @@
 services:
+  document-filler:
+    build:
+      context: services/document-filler
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8000"
+    environment:
+      - MINIO_ACCESS_KEY=${MINIO_ROOT_USER}
+      - MINIO_SECRET_KEY=${MINIO_ROOT_PASSWORD}
+    depends_on:
+      - minio
+
   information-extractor:
     build:
       context: services/information-extractor
