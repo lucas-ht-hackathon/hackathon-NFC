@@ -25,10 +25,6 @@ model User {
 model File {
   id           String   @id @default(cuid())
   userId       String   @map("user_id")
-  originalName String   @map("original_name")
-  storedName   String   @map("stored_name")
-  size         Int
-  mimeType     String   @map("mime_type")
   path         String
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
