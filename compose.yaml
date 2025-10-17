@@ -1,4 +1,16 @@
 services:
+  document-filler:
+    build:
+      context: services/document-filler
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8000"
+    environment:
+      - MINIO_ACCESS_KEY=${MINIO_ROOT_USER}
+      - MINIO_SECRET_KEY=${MINIO_ROOT_PASSWORD}
+    depends_on:
+      - minio
+
   information-extractor:
     build:
       context: services/information-extractor
@@ -121,6 +133,8 @@ services:
       sleep 5;
       /usr/bin/mc alias set dockerminio http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD};
       /usr/bin/mc mb dockerminio/documents;
+      /usr/bin/mc mb dockerminio/templates;
+      /usr/bin/mc mb dockerminio/generated;
       exit 0;
       "
     restart: on-failure
