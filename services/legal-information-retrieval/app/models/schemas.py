@@ -28,7 +28,7 @@ class Address(BaseModel):
 
 
 class CompanyInfo(BaseModel):
-    """Company information response."""
+    """Company information response - full internal model."""
 
     siren: str = Field(..., description="9-digit SIREN number")
     siret: str | None = Field(None, description="14-digit SIRET number")
@@ -38,8 +38,19 @@ class CompanyInfo(BaseModel):
     address: Address | None = None
     creation_date: str | None = Field(None, description="Company creation date")
     naf_code: str | None = Field(None, description="NAF/APE code")
+    activity_description: str | None = Field(None, description="Activity description")
     employee_count: str | None = Field(None, description="Number of employees")
     status: str = Field(..., description="Company status (active, closed, etc.)")
+
+
+class SimplifiedCompanyResponse(BaseModel):
+    """Simplified company information response - only essential fields."""
+
+    raison_sociale: str = Field(
+        ..., description="Combined legal name and legal form (e.g., 'ACME SARL')"
+    )
+    address: str = Field(..., description="Full formatted address")
+    siren: str = Field(..., description="9-digit SIREN number")
 
 
 class ErrorResponse(BaseModel):

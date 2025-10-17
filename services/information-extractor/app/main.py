@@ -70,7 +70,7 @@ def extract(request: ExtractRequest) -> ExtractResponse:
         return ExtractResponse(
             success=extraction.success,
             message=extraction.message,
-            data=extraction.extraction.model_dump(),
+            data=extraction.extraction.model_dump() if extraction.extraction else None,
         )
     except Exception as e:
         logger.error(f"Error extracting: {e}")
