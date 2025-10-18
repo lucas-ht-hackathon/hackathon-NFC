@@ -5,7 +5,7 @@ import { AuthError } from "next-auth";
 
 export async function authenticate(
   email: string,
-  password: string
+  password: string,
 ): Promise<{ error?: string }> {
   try {
     await signIn("credentials", {
@@ -18,9 +18,9 @@ export async function authenticate(
     if (error instanceof AuthError) {
       switch (error.type) {
         case "CredentialsSignin":
-          return { error: "Invalid credentials" };
+          return { error: "Identifiants invalides" };
         default:
-          return { error: "Something went wrong" };
+          return { error: "Une erreur s'est produite" };
       }
     }
     throw error;

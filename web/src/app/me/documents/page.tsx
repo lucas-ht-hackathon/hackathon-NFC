@@ -41,7 +41,7 @@ export default async function HistoryPage() {
       <div className="mb-8">
         <h1 className="mb-2 text-3xl font-bold">Documents</h1>
         <p className="text-muted-foreground">
-          View and download all your documents
+          Consultez et téléchargez tous vos documents
         </p>
       </div>
 
@@ -51,7 +51,7 @@ export default async function HistoryPage() {
           {generatedFiles.length > 0 && (
             <div>
               <h2 className="mb-4 text-xl font-semibold">
-                Generated TICFE Documents
+                Documents TICFE générés
               </h2>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {generatedFiles.map((file) => {
@@ -74,7 +74,9 @@ export default async function HistoryPage() {
           {/* Uploaded Documents */}
           {uploadedFiles.length > 0 && (
             <div>
-              <h2 className="mb-4 text-xl font-semibold">Uploaded Documents</h2>
+              <h2 className="mb-4 text-xl font-semibold">
+                Documents téléversés
+              </h2>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {uploadedFiles.map((file) => {
                   const pathParts = file.path.split("/");
@@ -97,12 +99,14 @@ export default async function HistoryPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <FileText className="mb-4 h-16 w-16 text-muted-foreground" />
-            <h3 className="mb-2 text-xl font-semibold">No documents yet</h3>
+            <h3 className="mb-2 text-xl font-semibold">
+              Aucun document pour le moment
+            </h3>
             <p className="mb-4 text-muted-foreground">
-              Upload your first document to see it here
+              Téléversez votre premier document pour le voir ici
             </p>
             <Link href="/me/upload">
-              <Button>Go to Uploads</Button>
+              <Button>Aller aux téléversements</Button>
             </Link>
           </CardContent>
         </Card>

@@ -79,20 +79,20 @@ export default function TICFECalculator() {
 
   // Predefined sectors with typical values
   const predefinedSectors = [
-    { name: "Bakery (small)", consumption: 10, value: 100000 },
-    { name: "Bakery (medium)", consumption: 30, value: 250000 },
-    { name: "Industrial SME", consumption: 150, value: 1500000 },
-    { name: "Large industry", consumption: 1000, value: 10000000 },
-    { name: "Metallurgy", consumption: 500, value: 3000000 },
-    { name: "Agri-food", consumption: 300, value: 2000000 },
-    { name: "Data center", consumption: 2000, value: 5000000 },
-    { name: "Custom", consumption: 0, value: 0 },
+    { name: "Boulangerie (petite)", consumption: 10, value: 100000 },
+    { name: "Boulangerie (moyenne)", consumption: 30, value: 250000 },
+    { name: "PME industrielle", consumption: 150, value: 1500000 },
+    { name: "Grande industrie", consumption: 1000, value: 10000000 },
+    { name: "Métallurgie", consumption: 500, value: 3000000 },
+    { name: "Agroalimentaire", consumption: 300, value: 2000000 },
+    { name: "Centre de données", consumption: 2000, value: 5000000 },
+    { name: "Personnalisé", consumption: 0, value: 0 },
   ];
 
   // Calculate result
   const calculate = () => {
     if (!sector || consumptionMWh <= 0 || addedValue <= 0) {
-      alert("Please fill in all fields with valid values");
+      alert("Veuillez remplir tous les champs avec des valeurs valides");
       return;
     }
 
@@ -162,12 +162,12 @@ export default function TICFECalculator() {
         <header className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-4">
             <h1 className="text-4xl sm:text-5xl font-bold text-gray-900">
-              TICFE Calculator
+              Calculateur TICFE
             </h1>
           </div>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimate your eligibility for the reduced rate of the Internal Tax
-            on Final Electricity Consumption
+            Estimez votre éligibilité au taux réduit de la Taxe Intérieure sur
+            la Consommation Finale d'Électricité
           </p>
         </header>
 
@@ -176,14 +176,14 @@ export default function TICFECalculator() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Settings className="h-5 w-5" />
-              Threshold Parameters
+              Paramètres de seuil
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="eligibilityThreshold">
-                  Eligibility Threshold (TICFE/VA Ratio)
+                  Seuil d'éligibilité (Ratio TICFE/VA)
                 </Label>
                 <div className="flex items-center gap-2 mt-1">
                   <Input
@@ -197,11 +197,11 @@ export default function TICFECalculator() {
                   />
                   <span className="font-bold text-gray-700">%</span>
                 </div>
-                <p className="text-xs text-gray-500 mt-1">Default: 0.5%</p>
+                <p className="text-xs text-gray-500 mt-1">Par défaut : 0,5%</p>
               </div>
               <div>
                 <Label htmlFor="netGainThreshold">
-                  Minimum Net Gain Threshold
+                  Seuil de gain net minimum
                 </Label>
                 <div className="flex items-center gap-2 mt-1">
                   <Input
@@ -215,7 +215,7 @@ export default function TICFECalculator() {
                   />
                   <span className="font-bold text-gray-700">€</span>
                 </div>
-                <p className="text-xs text-gray-500 mt-1">Default: 500 €</p>
+                <p className="text-xs text-gray-500 mt-1">Par défaut : 500 €</p>
               </div>
             </div>
           </CardContent>
@@ -227,14 +227,14 @@ export default function TICFECalculator() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="h-5 w-5" />
-                Your Information
+                Vos informations
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               {/* Tariff profile */}
               <div>
                 <Label htmlFor="tariffProfile">
-                  Electricity Tariff Profile
+                  Profil tarifaire électricité
                 </Label>
                 <Select
                   value={tariffProfile}
@@ -248,22 +248,22 @@ export default function TICFECalculator() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="yellow-green">
-                      Yellow/Green Tariff (SME/Industry) - €20.5/MWh
+                      Tarif Jaune/Vert (PME/Industrie) - 20,5 €/MWh
                     </SelectItem>
                     <SelectItem value="blue">
-                      Blue Tariff (Small Business) - €21/MWh
+                      Tarif Bleu (Petite entreprise) - 21 €/MWh
                     </SelectItem>
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-gray-500 mt-1 flex items-center gap-1">
                   <Info className="h-3 w-3" />
-                  Rates effective since February 1, 2024
+                  Tarifs en vigueur depuis le 1er février 2024
                 </p>
               </div>
 
               {/* Business sector */}
               <div>
-                <Label htmlFor="sector">Business Sector</Label>
+                <Label htmlFor="sector">Secteur d'activité</Label>
                 <Select
                   value={sector}
                   onValueChange={handleSectorChange}
@@ -272,7 +272,7 @@ export default function TICFECalculator() {
                     id="sector"
                     className="mt-1"
                   >
-                    <SelectValue placeholder="Select a sector" />
+                    <SelectValue placeholder="Sélectionnez un secteur" />
                   </SelectTrigger>
                   <SelectContent>
                     {predefinedSectors.map((s) => (
@@ -290,7 +290,7 @@ export default function TICFECalculator() {
               {/* Electricity consumption */}
               <div>
                 <Label htmlFor="consumption">
-                  Annual Electricity Consumption (MWh)
+                  Consommation annuelle d'électricité (MWh)
                 </Label>
                 <Input
                   id="consumption"
@@ -300,17 +300,17 @@ export default function TICFECalculator() {
                   onChange={(e) =>
                     setConsumptionMWh(parseFloat(e.target.value) || 0)
                   }
-                  placeholder="e.g., 150"
+                  placeholder="ex : 150"
                   className="mt-1"
                 />
                 <p className="text-xs text-gray-500 mt-1">
-                  Find this information on your electricity bill
+                  Retrouvez cette information sur votre facture d'électricité
                 </p>
               </div>
 
               {/* Added value */}
               <div>
-                <Label htmlFor="addedValue">Annual Added Value (€)</Label>
+                <Label htmlFor="addedValue">Valeur ajoutée annuelle (€)</Label>
                 <Input
                   id="addedValue"
                   type="number"
@@ -319,19 +319,18 @@ export default function TICFECalculator() {
                   onChange={(e) =>
                     setAddedValue(parseFloat(e.target.value) || 0)
                   }
-                  placeholder="e.g., 1500000"
+                  placeholder="ex : 1500000"
                   className="mt-1"
                 />
                 <p className="text-xs text-gray-500 mt-1">
-                  Added Value = Revenue excl. VAT - Purchases excl. VAT (excl.
-                  fixed assets)
+                  Valeur Ajoutée = CA HT - Achats HT (hors immobilisations)
                 </p>
               </div>
 
               {/* Admin hourly rate */}
               <div>
                 <Label htmlFor="hourlyRate">
-                  Administrative Hourly Cost (€/h)
+                  Coût horaire administratif (€/h)
                 </Label>
                 <Input
                   id="hourlyRate"
@@ -344,7 +343,7 @@ export default function TICFECalculator() {
                   className="mt-1"
                 />
                 <p className="text-xs text-gray-500 mt-1">
-                  Estimated cost of your time or your accountant&apos;s
+                  Coût estimé de votre temps ou de celui de votre comptable
                 </p>
               </div>
 
@@ -355,13 +354,13 @@ export default function TICFECalculator() {
                   className="flex-1"
                 >
                   <TrendingUp className="h-4 w-4 mr-2" />
-                  Calculate
+                  Calculer
                 </Button>
                 <Button
                   onClick={reset}
                   variant="outline"
                 >
-                  Reset
+                  Réinitialiser
                 </Button>
               </div>
             </CardContent>
@@ -373,7 +372,7 @@ export default function TICFECalculator() {
               <CardContent className="h-full flex flex-col items-center justify-center text-center text-gray-400 py-12">
                 <TrendingUp className="h-16 w-16 mb-4" />
                 <p className="text-lg font-medium">
-                  Fill in the form to see results
+                  Remplissez le formulaire pour voir les résultats
                 </p>
               </CardContent>
             ) : result ? (
@@ -381,7 +380,7 @@ export default function TICFECalculator() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BarChart3 className="h-5 w-5" />
-                    Results
+                    Résultats
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
@@ -404,17 +403,17 @@ export default function TICFECalculator() {
                         </div>
                         <h3 className="text-xl font-bold mb-2">
                           {result.eligible && result.profitable
-                            ? "ELIGIBLE AND PROFITABLE!"
+                            ? "ÉLIGIBLE ET RENTABLE !"
                             : result.eligible
-                              ? "ELIGIBLE but not very profitable"
-                              : "NOT ELIGIBLE"}
+                              ? "ÉLIGIBLE mais peu rentable"
+                              : "NON ÉLIGIBLE"}
                         </h3>
                         <p className="text-sm text-gray-600">
                           {result.eligible && result.profitable
-                            ? "You can benefit from the reduced rate"
+                            ? "Vous pouvez bénéficier du taux réduit"
                             : result.eligible
-                              ? "Eligible but admin costs exceed gains"
-                              : "Your TICFE/VA ratio is insufficient"}
+                              ? "Éligible mais coûts admin supérieurs aux gains"
+                              : "Votre ratio TICFE/VA est insuffisant"}
                         </p>
                       </div>
                     </AlertDescription>
@@ -424,7 +423,7 @@ export default function TICFECalculator() {
                   <div className="space-y-3">
                     <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
                       <span className="font-medium text-gray-700">
-                        TICFE / Added Value Ratio
+                        Ratio TICFE / Valeur Ajoutée
                       </span>
                       <span
                         className={`font-bold text-lg ${
@@ -439,35 +438,35 @@ export default function TICFECalculator() {
 
                     <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
                       <span className="font-medium text-gray-700">
-                        Full TICFE rate
+                        TICFE au tarif plein
                       </span>
                       <span className="font-bold text-lg text-gray-900">
-                        {result.fullTICFE.toLocaleString("en-US")} €
+                        {result.fullTICFE.toLocaleString("fr-FR")} €
                       </span>
                     </div>
 
                     <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
                       <span className="font-medium text-gray-700">
-                        Reduced TICFE rate
+                        TICFE au tarif réduit
                       </span>
                       <span className="font-bold text-lg text-gray-900">
-                        {result.reducedTICFE.toLocaleString("en-US")} €
+                        {result.reducedTICFE.toLocaleString("fr-FR")} €
                       </span>
                     </div>
 
                     <div className="flex justify-between items-center p-4 bg-blue-50 rounded-lg border-2 border-blue-300">
                       <span className="font-bold text-gray-900 flex items-center gap-2">
                         <DollarSign className="h-5 w-5 text-blue-600" />
-                        Potential Savings
+                        Économies potentielles
                       </span>
                       <span className="font-bold text-xl text-blue-600">
-                        {result.savings.toLocaleString("en-US")} €
+                        {result.savings.toLocaleString("fr-FR")} €
                       </span>
                     </div>
 
                     <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
                       <span className="font-medium text-gray-700">
-                        Estimated administrative time
+                        Temps administratif estimé
                       </span>
                       <span className="font-bold text-lg text-gray-900">
                         {result.adminTime}h
@@ -476,17 +475,17 @@ export default function TICFECalculator() {
 
                     <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
                       <span className="font-medium text-gray-700">
-                        Estimated administrative cost
+                        Coût administratif estimé
                       </span>
                       <span className="font-bold text-lg text-gray-900">
-                        {result.estimatedAdminCost.toLocaleString("en-US")} €
+                        {result.estimatedAdminCost.toLocaleString("fr-FR")} €
                       </span>
                     </div>
 
                     <div className="flex justify-between items-center p-4 bg-green-50 rounded-lg border-2 border-green-300">
                       <span className="font-bold text-gray-900 flex items-center gap-2">
                         <Target className="h-5 w-5 text-green-600" />
-                        Estimated Net Gain
+                        Gain net estimé
                       </span>
                       <span
                         className={`font-bold text-xl ${
@@ -495,7 +494,7 @@ export default function TICFECalculator() {
                             : "text-orange-600"
                         }`}
                       >
-                        {result.netGain.toLocaleString("en-US")} €
+                        {result.netGain.toLocaleString("fr-FR")} €
                       </span>
                     </div>
                   </div>
@@ -506,14 +505,14 @@ export default function TICFECalculator() {
                       <AlertDescription>
                         <h4 className="font-bold text-gray-900 mb-2 flex items-center gap-2">
                           <Rocket className="h-4 w-4 text-blue-600" />
-                          Next Steps
+                          Prochaines étapes
                         </h4>
                         <ol className="list-decimal list-inside space-y-1 text-sm text-gray-700">
-                          <li>Gather your accounting documents</li>
-                          <li>Contact customs (0 800 94 40 40)</li>
-                          <li>Submit your reduced rate application</li>
+                          <li>Rassemblez vos documents comptables</li>
+                          <li>Contactez la douane (0 800 94 40 40)</li>
+                          <li>Soumettez votre demande de taux réduit</li>
                           <li>
-                            Wait for validation (average delay: 2-3 months)
+                            Attendez la validation (délai moyen : 2-3 mois)
                           </li>
                         </ol>
                       </AlertDescription>
@@ -530,61 +529,64 @@ export default function TICFECalculator() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Info className="h-5 w-5" />
-              Information about TICFE
+              Informations sur la TICFE
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-700">
               <div>
-                <h3 className="font-bold text-gray-900 mb-2">What is TICFE?</h3>
+                <h3 className="font-bold text-gray-900 mb-2">
+                  Qu'est-ce que la TICFE ?
+                </h3>
                 <p>
-                  The Internal Tax on Final Electricity Consumption is a tax
-                  levied on electricity consumed in France. Since February 1,
-                  2024, the rates are <strong>€20.5/MWh</strong> (Yellow/Green
-                  Tariff) and <strong>€21/MWh</strong> (Blue Tariff for Small
-                  Businesses).
+                  La Taxe Intérieure sur la Consommation Finale d'Électricité
+                  est une taxe prélevée sur l'électricité consommée en France.
+                  Depuis le 1er février 2024, les tarifs sont de{" "}
+                  <strong>20,5 €/MWh</strong> (Tarif Jaune/Vert) et{" "}
+                  <strong>21 €/MWh</strong> (Tarif Bleu pour les petites
+                  entreprises).
                 </p>
               </div>
               <div>
                 <h3 className="font-bold text-gray-900 mb-2">
-                  Who can benefit from the reduced rate?
+                  Qui peut bénéficier du taux réduit ?
                 </h3>
                 <p>
-                  Energy-intensive companies whose electricity cost represents
-                  at least <strong>0.5%</strong> of their added value. The
-                  reduced rate is <strong>€0.5/MWh</strong>.
+                  Les entreprises électro-intensives dont le coût d'électricité
+                  représente au moins <strong>0,5%</strong> de leur valeur
+                  ajoutée. Le taux réduit est de <strong>0,5 €/MWh</strong>.
                 </p>
               </div>
               <div>
                 <h3 className="font-bold text-gray-900 mb-2">
-                  Tariff profiles
+                  Profils tarifaires
                 </h3>
                 <p>
-                  <strong>Blue Tariff</strong>: Small businesses (power &lt; 36
-                  kVA)
+                  <strong>Tarif Bleu</strong> : Petites entreprises (puissance
+                  &lt; 36 kVA)
                   <br />
-                  <strong>Yellow/Green Tariff</strong>: SMEs and industries
-                  (power &gt; 36 kVA)
+                  <strong>Tarif Jaune/Vert</strong> : PME et industries
+                  (puissance &gt; 36 kVA)
                 </p>
               </div>
               <div>
                 <h3 className="font-bold text-gray-900 mb-2">
-                  How to calculate added value?
+                  Comment calculer la valeur ajoutée ?
                 </h3>
                 <p>
-                  Added Value = Revenue excl. VAT - Purchases of goods and
-                  services excl. VAT (excl. fixed assets). This information can
-                  be found in your balance sheet.
+                  Valeur Ajoutée = CA HT - Achats de biens et services HT (hors
+                  immobilisations). Cette information se trouve dans votre bilan
+                  comptable.
                 </p>
               </div>
               <div>
                 <h3 className="font-bold text-gray-900 mb-2">Contact</h3>
                 <p>
-                  For any questions, contact DGDDI:
+                  Pour toute question, contactez la DGDDI :
                   <br />
                   <span className="inline-flex items-center gap-1">
                     <Phone className="h-3 w-3" />
-                    <strong>0 800 94 40 40</strong> (free)
+                    <strong>0 800 94 40 40</strong> (gratuit)
                   </span>
                   <br />
                   <span className="inline-flex items-center gap-1">
@@ -606,10 +608,10 @@ export default function TICFECalculator() {
         <footer className="mt-8 text-center text-sm text-gray-500">
           <p className="flex items-center justify-center gap-2">
             <Zap className="h-4 w-4" />
-            TICFE Calculator - Estimation tool for informational purposes
+            Calculateur TICFE - Outil d'estimation à titre informatif
           </p>
           <p className="mt-1">
-            For an official application, contact customs or your accountant
+            Pour une demande officielle, contactez la douane ou votre comptable
           </p>
         </footer>
       </div>

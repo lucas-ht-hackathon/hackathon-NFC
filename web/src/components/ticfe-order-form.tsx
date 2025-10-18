@@ -34,7 +34,10 @@ export function TicfeOrderForm({ userId, files }: TicfeOrderFormProps) {
 
   const handleCreateTicfe = async () => {
     setIsProcessing(true);
-    setStatus({ type: "processing", message: "Processing your documents..." });
+    setStatus({
+      type: "processing",
+      message: "Traitement de vos documents...",
+    });
 
     try {
       const result = await createTicfeDocument(userId);
@@ -42,7 +45,7 @@ export function TicfeOrderForm({ userId, files }: TicfeOrderFormProps) {
       if (result.success) {
         setStatus({
           type: "success",
-          message: "TICFE document created successfully!",
+          message: "Document TICFE créé avec succès !",
           generatedPath: result.path,
         });
 
@@ -53,13 +56,13 @@ export function TicfeOrderForm({ userId, files }: TicfeOrderFormProps) {
       } else {
         setStatus({
           type: "error",
-          message: result.error || "Failed to create TICFE document",
+          message: result.error || "Échec de la création du document TICFE",
         });
       }
     } catch {
       setStatus({
         type: "error",
-        message: "An unexpected error occurred. Please try again.",
+        message: "Une erreur inattendue s'est produite. Veuillez réessayer.",
       });
     } finally {
       setIsProcessing(false);
@@ -69,35 +72,38 @@ export function TicfeOrderForm({ userId, files }: TicfeOrderFormProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Generate TICFE Document</CardTitle>
+        <CardTitle>Générer un document TICFE</CardTitle>
         <CardDescription>
-          This will extract information from your uploaded documents and
-          generate a completed TICFE refund form.
+          Ceci extraira les informations de vos documents téléversés et générera
+          un formulaire de remboursement TICFE complété.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Process explanation */}
         <div className="rounded-lg bg-blue-50 p-4">
-          <h4 className="mb-2 font-semibold text-blue-900">How it works:</h4>
+          <h4 className="mb-2 font-semibold text-blue-900">
+            Comment ça fonctionne :
+          </h4>
           <ol className="space-y-2 text-sm text-blue-800">
             <li className="flex gap-2">
               <span className="font-semibold">1.</span>
               <span>
-                We analyze all your uploaded documents to extract relevant
-                information
+                Nous analysons tous vos documents téléversés pour extraire les
+                informations pertinentes
               </span>
             </li>
             <li className="flex gap-2">
               <span className="font-semibold">2.</span>
               <span>
-                The extracted data is automatically filled into the official
-                TICFE form
+                Les données extraites sont automatiquement remplies dans le
+                formulaire TICFE officiel
               </span>
             </li>
             <li className="flex gap-2">
               <span className="font-semibold">3.</span>
               <span>
-                Your completed TICFE document is saved and ready for download
+                Votre document TICFE complété est enregistré et prêt à être
+                téléchargé
               </span>
             </li>
           </ol>
@@ -107,8 +113,9 @@ export function TicfeOrderForm({ userId, files }: TicfeOrderFormProps) {
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <FileText className="h-4 w-4" />
           <span>
-            {files.length} document{files.length !== 1 ? "s" : ""} will be
-            processed
+            {files.length} document{files.length !== 1 ? "s" : ""} sera
+            {files.length !== 1 ? "ont" : ""} traité
+            {files.length !== 1 ? "s" : ""}
           </span>
         </div>
 
@@ -144,21 +151,21 @@ export function TicfeOrderForm({ userId, files }: TicfeOrderFormProps) {
           {isProcessing ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Processing...
+              Traitement...
             </>
           ) : status.type === "success" ? (
             <>
               <CheckCircle2 className="mr-2 h-4 w-4" />
-              Document Created
+              Document créé
             </>
           ) : (
-            "Create TICFE Document"
+            "Créer un document TICFE"
           )}
         </Button>
 
         {status.type === "success" && (
           <p className="text-center text-sm text-muted-foreground">
-            Redirecting to your documents...
+            Redirection vers vos documents...
           </p>
         )}
       </CardContent>

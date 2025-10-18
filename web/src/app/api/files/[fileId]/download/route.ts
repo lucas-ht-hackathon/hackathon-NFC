@@ -12,7 +12,7 @@ export async function GET(
     const session = await auth();
 
     if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     }
 
     const { fileId } = await params;
@@ -22,7 +22,10 @@ export async function GET(
     });
 
     if (!file || file.userId !== session.user.id) {
-      return NextResponse.json({ error: "File not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Fichier introuvable" },
+        { status: 404 },
+      );
     }
 
     // Get file from MinIO
@@ -58,7 +61,10 @@ export async function GET(
   } catch (error) {
     console.error("Error downloading file:", error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Download failed" },
+      {
+        error:
+          error instanceof Error ? error.message : "Échec du téléchargement",
+      },
       { status: 500 },
     );
   }

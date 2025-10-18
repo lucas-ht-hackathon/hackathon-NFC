@@ -31,15 +31,15 @@ interface FileListProps {
 }
 
 function formatFileSize(bytes: number): string {
-  if (bytes === 0) return "0 Bytes";
+  if (bytes === 0) return "0 Octets";
   const k = 1024;
-  const sizes = ["Bytes", "KB", "MB", "GB"];
+  const sizes = ["Octets", "Ko", "Mo", "Go"];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return Math.round(bytes / Math.pow(k, i) * 100) / 100 + " " + sizes[i];
+  return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + " " + sizes[i];
 }
 
 function formatDate(date: Date): string {
-  return new Date(date).toLocaleDateString("en-US", {
+  return new Date(date).toLocaleDateString("fr-FR", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -59,7 +59,7 @@ export function FileList({ files: initialFiles }: FileListProps) {
     if (result.success) {
       setFiles((prev) => prev.filter((f) => f.id !== fileId));
     } else {
-      alert(result.error || "Failed to delete file");
+      alert(result.error || "Échec de la suppression du fichier");
     }
     setDeletingId(null);
   }
@@ -70,7 +70,7 @@ export function FileList({ files: initialFiles }: FileListProps) {
         <CardContent className="py-12">
           <div className="text-center text-muted-foreground">
             <FileIcon className="mx-auto h-12 w-12 mb-4 opacity-50" />
-            <p>No files uploaded yet</p>
+            <p>Aucun fichier téléversé</p>
           </div>
         </CardContent>
       </Card>
@@ -80,7 +80,7 @@ export function FileList({ files: initialFiles }: FileListProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Your Files</CardTitle>
+        <CardTitle>Vos fichiers</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-2">
@@ -111,19 +111,19 @@ export function FileList({ files: initialFiles }: FileListProps) {
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Delete file?</AlertDialogTitle>
+                    <AlertDialogTitle>Supprimer le fichier ?</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Are you sure you want to delete "{file.originalName}"? This
-                      action cannot be undone.
+                      Êtes-vous sûr de vouloir supprimer "{file.originalName}" ?
+                      Cette action est irréversible.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogCancel>Annuler</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={() => handleDelete(file.id)}
                       className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     >
-                      Delete
+                      Supprimer
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>

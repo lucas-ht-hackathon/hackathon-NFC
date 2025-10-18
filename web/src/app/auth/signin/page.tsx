@@ -5,11 +5,9 @@ export default function SignInPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold tracking-tight mb-2">
-            Welcome Back
-          </h1>
+          <h1 className="text-3xl font-bold tracking-tight mb-2">Bienvenue</h1>
           <p className="text-muted-foreground">
-            Sign in to your account to continue
+            Connectez-vous à votre compte pour continuer
           </p>
         </div>
         <SignInForm />

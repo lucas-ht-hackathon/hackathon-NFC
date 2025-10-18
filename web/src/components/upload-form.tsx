@@ -57,7 +57,7 @@ export function UploadForm() {
     e.preventDefault();
 
     if (selectedFiles.length === 0) {
-      setMessage("Please select at least one file to upload");
+      setMessage("Veuillez sélectionner au moins un fichier à téléverser");
       setUploadStatus("error");
       return;
     }
@@ -89,26 +89,28 @@ export function UploadForm() {
 
       if (result.success) {
         setUploadStatus("success");
-        setMessage(result.message || "Files uploaded successfully!");
+        setMessage(result.message || "Fichiers téléversés avec succès !");
       } else {
         setUploadStatus("error");
-        setMessage(result.error || "Upload failed. Please try again.");
+        setMessage(
+          result.error || "Échec du téléversement. Veuillez réessayer.",
+        );
       }
     } catch (error) {
       setUploadStatus("error");
       setMessage(
         error instanceof Error
           ? error.message
-          : "Upload failed. Please try again.",
+          : "Échec du téléversement. Veuillez réessayer.",
       );
       setUploadProgress(0);
     }
   };
 
   const formatFileSize = (bytes: number) => {
-    if (bytes === 0) return "0 Bytes";
+    if (bytes === 0) return "0 Octets";
     const k = 1024;
-    const sizes = ["Bytes", "KB", "MB", "GB"];
+    const sizes = ["Octets", "Ko", "Mo", "Go"];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return `${Math.round((bytes / Math.pow(k, i)) * 100) / 100} ${sizes[i]}`;
   };
@@ -120,10 +122,10 @@ export function UploadForm() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Upload className="w-5 h-5" />
-          Upload Files
+          Téléverser des fichiers
         </CardTitle>
         <CardDescription>
-          Select multiple files to upload at once
+          Sélectionnez plusieurs fichiers à téléverser en une fois
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -133,7 +135,7 @@ export function UploadForm() {
         >
           {/* File Upload */}
           <div className="space-y-2">
-            <Label htmlFor={fileInputId}>Select Files</Label>
+            <Label htmlFor={fileInputId}>Sélectionner des fichiers</Label>
             <Input
               ref={fileInputRef}
               id={fileInputId}
@@ -150,10 +152,10 @@ export function UploadForm() {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <Label className="text-sm font-medium">
-                  Selected Files ({selectedFiles.length})
+                  Fichiers sélectionnés ({selectedFiles.length})
                 </Label>
                 <span className="text-xs text-muted-foreground">
-                  Total: {formatFileSize(totalSize)}
+                  Total : {formatFileSize(totalSize)}
                 </span>
               </div>
               <div className="space-y-2 max-h-64 overflow-y-auto border rounded-md p-3">
@@ -193,7 +195,7 @@ export function UploadForm() {
             <div className="space-y-2">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">
-                  Uploading files...
+                  Téléversement en cours...
                 </span>
                 <span className="font-medium">{uploadProgress}%</span>
               </div>
@@ -234,14 +236,14 @@ export function UploadForm() {
               {uploadStatus === "uploading" ? (
                 <>
                   <Spinner className="mr-2" />
-                  Uploading...
+                  Téléversement...
                 </>
               ) : (
                 <>
                   <Upload className="mr-2 w-4 h-4" />
-                  Upload{" "}
+                  Téléverser{" "}
                   {selectedFiles.length > 0
-                    ? `${selectedFiles.length} file${selectedFiles.length > 1 ? "s" : ""}`
+                    ? `${selectedFiles.length} fichier${selectedFiles.length > 1 ? "s" : ""}`
                     : ""}
                 </>
               )}
@@ -257,7 +259,7 @@ export function UploadForm() {
               }}
               disabled={uploadStatus === "uploading"}
             >
-              Clear
+              Effacer
             </Button>
           </div>
         </form>

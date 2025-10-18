@@ -27,7 +27,7 @@ export function SignInForm() {
     startTransition(async () => {
       const result = await authenticate(
         formData.get("email") as string,
-        formData.get("password") as string
+        formData.get("password") as string,
       );
 
       if (result.error) {
@@ -42,9 +42,9 @@ export function SignInForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Sign In</CardTitle>
+        <CardTitle>Connexion</CardTitle>
         <CardDescription>
-          Enter your credentials to access your account
+          Entrez vos identifiants pour accéder à votre compte
         </CardDescription>
       </CardHeader>
       <form action={handleSubmit}>
@@ -61,7 +61,7 @@ export function SignInForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">Mot de passe</Label>
             <Input
               id="password"
               name="password"
@@ -77,32 +77,36 @@ export function SignInForm() {
             </div>
           )}
           <div className="text-xs text-muted-foreground bg-muted/50 border rounded-md p-3">
-            <p className="font-medium mb-1">Demo Credentials:</p>
+            <p className="font-medium mb-1">Identifiants de démonstration :</p>
             <div className="space-y-2 mt-2">
               <div>
-                <p className="font-medium">User 1:</p>
-                <p>Email: demo1@example.com</p>
-                <p>Password: demo123</p>
+                <p className="font-medium">Utilisateur 1 :</p>
+                <p>Email : demo1@example.com</p>
+                <p>Mot de passe : demo123</p>
               </div>
               <div>
-                <p className="font-medium">User 2:</p>
-                <p>Email: demo2@example.com</p>
-                <p>Password: demo456</p>
+                <p className="font-medium">Utilisateur 2 :</p>
+                <p>Email : demo2@example.com</p>
+                <p>Mot de passe : demo456</p>
               </div>
             </div>
           </div>
         </CardContent>
         <CardFooter>
-          <Button type="submit" className="w-full" disabled={isPending}>
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={isPending}
+          >
             {isPending ? (
               <>
                 <Loader2 className="animate-spin" />
-                Signing in...
+                Connexion...
               </>
             ) : (
               <>
                 <LogIn />
-                Sign In
+                Se connecter
               </>
             )}
           </Button>

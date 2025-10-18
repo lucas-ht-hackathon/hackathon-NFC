@@ -7,10 +7,10 @@ export default function Home() {
         <main>
           <div className="mb-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight mb-2">
-              File Upload
+              Téléversement de fichiers
             </h1>
             <p className="text-muted-foreground">
-              Upload and manage your documents securely
+              Téléversez et gérez vos documents en toute sécurité
             </p>
           </div>
           <div className="space-y-8">

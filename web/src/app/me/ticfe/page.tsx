@@ -27,9 +27,10 @@ export default async function TicfePage() {
   return (
     <div className="container mx-auto py-8">
       <div className="mb-8">
-        <h1 className="mb-2 text-3xl font-bold">Create TICFE Document</h1>
+        <h1 className="mb-2 text-3xl font-bold">Créer un document TICFE</h1>
         <p className="text-muted-foreground">
-          Generate a TICFE refund document using your uploaded files
+          Générez un document de remboursement TICFE à partir de vos fichiers
+          téléversés
         </p>
       </div>
 
@@ -38,16 +39,16 @@ export default async function TicfePage() {
           <CardContent className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="mb-4 h-16 w-16 text-amber-500" />
             <h3 className="mb-2 text-xl font-semibold">
-              No documents available
+              Aucun document disponible
             </h3>
             <p className="mb-4 text-center text-muted-foreground">
-              You need to upload documents first before creating a TICFE
-              document.
+              Vous devez d'abord téléverser des documents avant de créer un
+              document TICFE.
               <br />
-              Upload invoices, contracts, or other relevant documents.
+              Téléversez des factures, contrats ou autres documents pertinents.
             </p>
             <Link href="/me/upload">
-              <Button>Go to Upload</Button>
+              <Button>Aller au téléversement</Button>
             </Link>
           </CardContent>
         </Card>
@@ -57,7 +58,7 @@ export default async function TicfePage() {
           <div className="lg:col-span-1">
             <Card>
               <CardContent className="pt-6">
-                <h3 className="mb-4 font-semibold">Your Documents</h3>
+                <h3 className="mb-4 font-semibold">Vos documents</h3>
                 <div className="space-y-2">
                   {files.map((file) => {
                     const pathParts = file.path.split("/");
@@ -74,7 +75,9 @@ export default async function TicfePage() {
                             {fileName}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            {new Date(file.createdAt).toLocaleDateString()}
+                            {new Date(file.createdAt).toLocaleDateString(
+                              "fr-FR",
+                            )}
                           </p>
                         </div>
                       </div>

@@ -9,13 +9,16 @@ export async function uploadFiles(formData: FormData) {
     const session = await auth();
 
     if (!session?.user?.id) {
-      return { success: false, error: "Unauthorized - please sign in" };
+      return {
+        success: false,
+        error: "Non autorisé - veuillez vous connecter",
+      };
     }
 
     const files = formData.getAll("files");
 
     if (!files || files.length === 0) {
-      return { success: false, error: "No files provided" };
+      return { success: false, error: "Aucun fichier fourni" };
     }
 
     // Ensure bucket exists
@@ -58,13 +61,13 @@ export async function uploadFiles(formData: FormData) {
     return {
       success: true,
       files: uploadedFiles,
-      message: `Successfully uploaded ${uploadedFiles.length} file(s)`,
+      message: `${uploadedFiles.length} fichier(s) téléversé(s) avec succès`,
     };
   } catch (error) {
     console.error("Upload error:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Upload failed",
+      error: error instanceof Error ? error.message : "Échec du téléversement",
     };
   }
 }
@@ -74,7 +77,7 @@ export async function getUserFiles() {
     const session = await auth();
 
     if (!session?.user?.id) {
-      return { success: false, error: "Unauthorized" };
+      return { success: false, error: "Non autorisé" };
     }
 
     const files = await prisma.file.findMany({
@@ -87,7 +90,10 @@ export async function getUserFiles() {
     console.error("Error fetching files:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Failed to fetch files",
+      error:
+        error instanceof Error
+          ? error.message
+          : "Échec de la récupération des fichiers",
     };
   }
 }
@@ -97,7 +103,7 @@ export async function deleteFile(fileId: string) {
     const session = await auth();
 
     if (!session?.user?.id) {
-      return { success: false, error: "Unauthorized" };
+      return { success: false, error: "Non autorisé" };
     }
 
     let file = await prisma.file.findUnique({
@@ -111,7 +117,7 @@ export async function deleteFile(fileId: string) {
     }
 
     if (!file || file.userId !== session.user.id) {
-      return { success: false, error: "File not found or unauthorized" };
+      return { success: false, error: "Fichier introuvable ou non autorisé" };
     }
 
     // Delete from MinIO - extract filename from path (format: users/{userId}/{filename})
@@ -130,12 +136,15 @@ export async function deleteFile(fileId: string) {
       });
     }
 
-    return { success: true, message: "File deleted successfully" };
+    return { success: true, message: "Fichier supprimé avec succès" };
   } catch (error) {
     console.error("Error deleting file:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Failed to delete file",
+      error:
+        error instanceof Error
+          ? error.message
+          : "Échec de la suppression du fichier",
     };
   }
 }
@@ -145,7 +154,7 @@ export async function createTicfeDocument(userId: string) {
     const session = await auth();
 
     if (!session?.user?.id || session.user.id !== userId) {
-      return { success: false, error: "Unauthorized" };
+      return { success: false, error: "Non autorisé" };
     }
 
     // Call the generate API endpoint
@@ -163,7 +172,7 @@ export async function createTicfeDocument(userId: string) {
       const errorText = await response.text();
       return {
         success: false,
-        error: `Generation failed: ${errorText}`,
+        error: `Échec de la génération : ${errorText}`,
       };
     }
 
@@ -172,7 +181,8 @@ export async function createTicfeDocument(userId: string) {
     if (!data.filled_document?.success) {
       return {
         success: false,
-        error: data.filled_document?.message || "Document generation failed",
+        error:
+          data.filled_document?.message || "Échec de la génération du document",
       };
     }
 
@@ -181,7 +191,7 @@ export async function createTicfeDocument(userId: string) {
     if (!filePath) {
       return {
         success: false,
-        error: "No file path returned from generation service",
+        error: "Aucun chemin de fichier retourné par le service de génération",
       };
     }
 
@@ -195,7 +205,7 @@ export async function createTicfeDocument(userId: string) {
 
     return {
       success: true,
-      message: "TICFE document created successfully",
+      message: "Document TICFE créé avec succès",
       path: filePath,
     };
   } catch (error) {
@@ -204,7 +214,7 @@ export async function createTicfeDocument(userId: string) {
       error:
         error instanceof Error
           ? error.message
-          : "Failed to create TICFE document",
+          : "Échec de la création du document TICFE",
     };
   }
 }

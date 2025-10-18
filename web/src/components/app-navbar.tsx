@@ -22,11 +22,11 @@ export function AppNavbar() {
 
   const navigationLinks: Navbar01NavLink[] = useMemo(() => {
     const links: Navbar01NavLink[] = [
-      { href: "/", label: "Home", active: pathname === "/" },
+      { href: "/", label: "Accueil", active: pathname === "/" },
       { href: "/guide-cerfa", label: "Guide", active: pathname === "/guide" },
       {
         href: "/calculator",
-        label: "Calculator",
+        label: "Calculateur",
         active: pathname === "/calculator",
       },
     ];
@@ -39,7 +39,7 @@ export function AppNavbar() {
 
       links.push({
         href: "/me/upload",
-        label: "Uploads",
+        label: "Téléversements",
         active: pathname === "/me/upload",
       });
 
@@ -72,7 +72,7 @@ export function AppNavbar() {
               >
                 <User className="h-4 w-4" />
                 <span className="hidden sm:inline-block">
-                  {session.user?.email || "Account"}
+                  {session.user?.email || "Compte"}
                 </span>
               </Button>
             </DropdownMenuTrigger>
@@ -81,7 +81,7 @@ export function AppNavbar() {
               className="w-56 p-2"
             >
               <div className="flex flex-col gap-1">
-                <p className="px-2 py-1.5 text-sm font-semibold">My Account</p>
+                <p className="px-2 py-1.5 text-sm font-semibold">Mon compte</p>
                 <Link href="/me/documents">
                   <Button
                     variant="ghost"
@@ -89,17 +89,7 @@ export function AppNavbar() {
                     size="sm"
                   >
                     <FileText className="h-4 w-4" />
-                    <span>My Documents</span>
-                  </Button>
-                </Link>
-                <Link href="/me/history">
-                  <Button
-                    variant="ghost"
-                    className="w-full justify-start gap-2"
-                    size="sm"
-                  >
-                    <History className="h-4 w-4" />
-                    <span>History</span>
+                    <span>Mes documents</span>
                   </Button>
                 </Link>
                 <div className="my-1 h-px bg-border" />
@@ -110,7 +100,7 @@ export function AppNavbar() {
                   onClick={() => signOut()}
                 >
                   <LogOut className="h-4 w-4" />
-                  <span>Log out</span>
+                  <span>Se déconnecter</span>
                 </Button>
               </div>
             </DropdownMenuContent>
@@ -123,7 +113,7 @@ export function AppNavbar() {
             size="sm"
             onClick={() => signIn()}
           >
-            Sign In
+            Se connecter
           </Button>
         </div>
       )}

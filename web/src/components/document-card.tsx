@@ -91,7 +91,7 @@ export function DocumentCard({
         <CardTitle className="mt-4 line-clamp-1">{objectName}</CardTitle>
         <CardDescription className="flex items-center gap-2">
           <Calendar className="h-4 w-4" />
-          {new Date(file.createdAt).toLocaleDateString("en-US", {
+          {new Date(file.createdAt).toLocaleDateString("fr-FR", {
             year: "numeric",
             month: "long",
             day: "numeric",
@@ -110,7 +110,7 @@ export function DocumentCard({
                 variant="default"
               >
                 <Eye className="h-4 w-4" />
-                Preview
+                Aperçu
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-4xl h-[90vh] flex flex-col">
@@ -121,7 +121,7 @@ export function DocumentCard({
                 <iframe
                   src={previewUrl}
                   className="w-full h-full border-0"
-                  title={`Preview of ${objectName}`}
+                  title={`Aperçu de ${objectName}`}
                 />
               </div>
             </DialogContent>
@@ -139,7 +139,7 @@ export function DocumentCard({
               variant="outline"
             >
               <Download className="h-4 w-4" />
-              Download
+              Télécharger
             </Button>
           </a>
 
@@ -155,19 +155,19 @@ export function DocumentCard({
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                <AlertDialogTitle>Êtes-vous sûr ?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This action cannot be undone. This will permanently delete the
-                  document "{objectName}".
+                  Cette action est irréversible. Le document "{objectName}" sera
+                  définitivement supprimé.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Annuler</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={handleDelete}
                   className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 >
-                  Delete
+                  Supprimer
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
