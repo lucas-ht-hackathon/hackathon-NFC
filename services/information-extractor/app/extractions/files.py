@@ -5,53 +5,46 @@ import hashlib
 import io
 
 import pdfplumber
+from pypdf import PdfReader
 
 
 def extract_pdf_text(pdf_bytes: bytes) -> str:
     text_parts = []
-    form_data_parts = []
 
+    # Extract regular text content with pdfplumber (includes text in tables/cells)
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-        # Extract text from each page
-        for page in pdf.pages:
+        for page_num, page in enumerate(pdf.pages, 1):
+            # Extract text
             page_text = page.extract_text()
             if page_text:
-                text_parts.append(page_text)
+                text_parts.append(f"=== PAGE {page_num} ===\n{page_text}")
 
-        # Extract form fields if present
-        try:
-            for page_num, page in enumerate(pdf.pages, 1):
-                if hasattr(page, "annots") and page.annots:
-                    form_fields = {}
-                    for annot in page.annots:
-                        if annot.get("object_type") == "annot":
-                            field_name = annot.get("data", {}).get("T")
-                            field_value = annot.get("data", {}).get("V")
+            # Also extract tables separately (important for form-like structures)
+            tables = page.extract_tables()
+            if tables:
+                text_parts.append(f"\n=== PAGE {page_num} TABLES ===")
+                for table_num, table in enumerate(tables, 1):
+                    text_parts.append(f"\nTable {table_num}:")
+                    for row in table:
+                        # Filter out None values and join
+                        row_text = " | ".join([str(cell) if cell else "" for cell in row])
+                        if row_text.strip():
+                            text_parts.append(row_text)
 
-                            if field_name:
-                                # Decode bytes to string if necessary
-                                if isinstance(field_name, bytes):
-                                    field_name = field_name.decode("utf-8", errors="ignore")
-                                if isinstance(field_value, bytes):
-                                    field_value = field_value.decode("utf-8", errors="ignore")
+    # Extract form field values (important for filled PDF forms!)
+    try:
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        form_fields = reader.get_form_text_fields()
+        if form_fields:
+            text_parts.append("\n=== FORM FIELD VALUES ===")
+            for field_name, field_value in form_fields.items():
+                if field_value:
+                    text_parts.append(f"{field_name}: {field_value}")
+    except Exception:
+        # If form extraction fails, continue with text-only extraction
+        pass
 
-                                if field_value:
-                                    form_fields[field_name] = field_value
-
-                    if form_fields:
-                        form_data_parts.append(f"\n=== PDF Form Fields (Page {page_num}) ===")
-                        for field_name, field_value in form_fields.items():
-                            form_data_parts.append(f"{field_name}: {field_value}")
-        except Exception as e:
-            # If form extraction fails, log but don't break text extraction
-            form_data_parts.append(f"\n[Note: Could not extract form fields: {e}]")
-
-    # Combine text and form data
-    result = "\n\n".join(text_parts)
-    if form_data_parts:
-        result += "\n\n" + "\n".join(form_data_parts)
-
-    return result
+    return "\n\n".join(text_parts)
 
 
 def extract_csv_text(csv_bytes: bytes) -> str:

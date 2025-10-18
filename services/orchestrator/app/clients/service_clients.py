@@ -61,7 +61,7 @@ async def extract_documents(directory: str = "") -> dict:
 
 def _convert_to_string_dict(data: dict) -> dict[str, str]:
     """
-    Convert all values in a dictionary to strings, removing None values.
+    Convert all values in a dictionary to strings, removing None and empty values.
 
     Args:
         data: Dictionary with mixed types
@@ -71,8 +71,11 @@ def _convert_to_string_dict(data: dict) -> dict[str, str]:
     """
     result = {}
     for key, value in data.items():
-        if value is not None:
-            result[key] = str(value)
+        if value is not None and value != "":
+            str_value = str(value)
+            # Only include non-empty string values
+            if str_value.strip():
+                result[key] = str_value
     return result
 
 

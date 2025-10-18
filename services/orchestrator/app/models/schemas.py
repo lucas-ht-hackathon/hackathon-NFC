@@ -13,9 +13,9 @@ class ProcessRequest(BaseModel):
 class TransformedData(BaseModel):
     """Final transformed data model with renamed fields."""
 
-    a1: str = Field(..., description="SIREN number")
-    a2: str = Field(..., description="Raison sociale")
-    a3: str = Field(..., description="Address")
+    a1: str = Field(default="", description="SIREN number")
+    a2: str = Field(default="", description="Raison sociale")
+    a3: str = Field(default="", description="Address")
     a4: str | None = Field(None, description="End of year concerned (31/12/YYYY)")
     a5: str | None = Field(None, description="PDL number")
     a8: float | None = Field(None, description="Total consumption")
