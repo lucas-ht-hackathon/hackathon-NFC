@@ -9,12 +9,49 @@ import pdfplumber
 
 def extract_pdf_text(pdf_bytes: bytes) -> str:
     text_parts = []
+    form_data_parts = []
+
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+        # Extract text from each page
         for page in pdf.pages:
             page_text = page.extract_text()
             if page_text:
                 text_parts.append(page_text)
-    return "\n\n".join(text_parts)
+
+        # Extract form fields if present
+        try:
+            for page_num, page in enumerate(pdf.pages, 1):
+                if hasattr(page, "annots") and page.annots:
+                    form_fields = {}
+                    for annot in page.annots:
+                        if annot.get("object_type") == "annot":
+                            field_name = annot.get("data", {}).get("T")
+                            field_value = annot.get("data", {}).get("V")
+
+                            if field_name:
+                                # Decode bytes to string if necessary
+                                if isinstance(field_name, bytes):
+                                    field_name = field_name.decode("utf-8", errors="ignore")
+                                if isinstance(field_value, bytes):
+                                    field_value = field_value.decode("utf-8", errors="ignore")
+
+                                if field_value:
+                                    form_fields[field_name] = field_value
+
+                    if form_fields:
+                        form_data_parts.append(f"\n=== PDF Form Fields (Page {page_num}) ===")
+                        for field_name, field_value in form_fields.items():
+                            form_data_parts.append(f"{field_name}: {field_value}")
+        except Exception as e:
+            # If form extraction fails, log but don't break text extraction
+            form_data_parts.append(f"\n[Note: Could not extract form fields: {e}]")
+
+    # Combine text and form data
+    result = "\n\n".join(text_parts)
+    if form_data_parts:
+        result += "\n\n" + "\n".join(form_data_parts)
+
+    return result
 
 
 def extract_csv_text(csv_bytes: bytes) -> str:
