@@ -28,7 +28,7 @@ class TransformedData(BaseModel):
 
     cac1: str = Field(default="/Yes", description="Fixed value /Yes")
     cac4: str = Field(default="/1", description="Fixed value /1")
-    cac4: str = Field(default="/1", description="Fixed value /1")
+    cac5: str = Field(default="/1", description="Fixed value /1")
 
 
 class ProcessResponse(BaseModel):
