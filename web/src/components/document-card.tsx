@@ -20,7 +20,14 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { FileText, Download, Calendar, Trash2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { FileText, Download, Calendar, Trash2, Eye } from "lucide-react";
 import { deleteFile } from "@/app/actions";
 import { useRouter } from "next/navigation";
 
@@ -40,9 +47,15 @@ export function DocumentCard({
   isGenerated = false,
 }: DocumentCardProps) {
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const router = useRouter();
 
-  const downloadUrl = isGenerated ? `/api/files/${file.id}/generated` : `/api/files/${file.id}/download`;
+  const downloadUrl = isGenerated
+    ? `/api/files/${file.id}/generated`
+    : `/api/files/${file.id}/download`;
+  const previewUrl = isGenerated
+    ? `/api/files/${file.id}/generated?preview=true`
+    : `/api/files/${file.id}/preview`;
 
   const handleDelete = async () => {
     setIsDeleting(true);
@@ -85,52 +98,81 @@ export function DocumentCard({
           })}
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-2">
-        <a
-          href={downloadUrl}
-          download
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Button
-            className="w-full gap-2"
-            variant="outline"
+      <CardContent>
+        <div className="flex gap-2">
+          <Dialog
+            open={isPreviewOpen}
+            onOpenChange={setIsPreviewOpen}
           >
-            <Download className="h-4 w-4" />
-            Download
-          </Button>
-        </a>
+            <DialogTrigger asChild>
+              <Button
+                className="flex-1 gap-2"
+                variant="default"
+              >
+                <Eye className="h-4 w-4" />
+                Preview
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-4xl h-[90vh] flex flex-col">
+              <DialogHeader>
+                <DialogTitle>{objectName}</DialogTitle>
+              </DialogHeader>
+              <div className="flex-1 w-full overflow-hidden">
+                <iframe
+                  src={previewUrl}
+                  className="w-full h-full border-0"
+                  title={`Preview of ${objectName}`}
+                />
+              </div>
+            </DialogContent>
+          </Dialog>
 
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
+          <a
+            href={downloadUrl}
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1"
+          >
             <Button
               className="w-full gap-2"
-              variant="destructive"
-              disabled={isDeleting}
+              variant="outline"
             >
-              <Trash2 className="h-4 w-4" />
-              {isDeleting ? "Deleting..." : "Delete"}
+              <Download className="h-4 w-4" />
+              Download
             </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-              <AlertDialogDescription>
-                This action cannot be undone. This will permanently delete the
-                document "{objectName}".
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={handleDelete}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+          </a>
+
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                size="icon"
+                variant="destructive"
+                disabled={isDeleting}
               >
-                Delete
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete the
+                  document "{objectName}".
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={handleDelete}
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                >
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
       </CardContent>
     </Card>
   );

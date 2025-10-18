@@ -100,9 +100,15 @@ export async function deleteFile(fileId: string) {
       return { success: false, error: "Unauthorized" };
     }
 
-    const file = await prisma.file.findUnique({
+    let file = await prisma.file.findUnique({
       where: { id: fileId },
     });
+
+    if (!file) {
+      file = await prisma.generatedFile.findUnique({
+        where: { id: fileId },
+      });
+    }
 
     if (!file || file.userId !== session.user.id) {
       return { success: false, error: "File not found or unauthorized" };
@@ -114,10 +120,15 @@ export async function deleteFile(fileId: string) {
     const fileName = pathParts[pathParts.length - 1];
     await deleteUserFile(session.user.id, fileName);
 
-    // Delete from database
-    await prisma.file.delete({
-      where: { id: fileId },
-    });
+    if (file.path.startsWith("generated/")) {
+      await prisma.generatedFile.delete({
+        where: { id: fileId },
+      });
+    } else {
+      await prisma.file.delete({
+        where: { id: fileId },
+      });
+    }
 
     return { success: true, message: "File deleted successfully" };
   } catch (error) {

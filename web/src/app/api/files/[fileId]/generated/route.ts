@@ -7,7 +7,7 @@ import type { NextRequest } from "next/server";
 const GENERATED_PREFIX_REGEX = /^generated\//;
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ fileId: string }> },
 ) {
   try {
@@ -18,6 +18,8 @@ export async function GET(
     }
 
     const { fileId } = await params;
+    const { searchParams } = new URL(request.url);
+    const isPreview = searchParams.get("preview") === "true";
 
     const file = await prisma.generatedFile.findUnique({
       where: { id: fileId },
@@ -55,7 +57,7 @@ export async function GET(
     return new NextResponse(readableStream, {
       headers: {
         "Content-Type": stat.metaData["content-type"] || "application/pdf",
-        "Content-Disposition": `attachment; filename="${fileName}"`,
+        "Content-Disposition": `${isPreview ? "inline" : "attachment"}; filename="${fileName}"`,
         "Content-Length": stat.size.toString(),
       },
     });
