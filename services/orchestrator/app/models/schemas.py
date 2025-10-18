@@ -25,8 +25,10 @@ class TransformedData(BaseModel):
     a16: float | None = Field(None, description="Valeur ajoutée")
     a17: float | None = Field(None, description="Total consumption (duplicate of a8)")
     a18: float | None = Field(None, description="Électro-intensité")
+
     cac1: str = Field(default="/Yes", description="Fixed value /Yes")
-    cac7: str = Field(default="/1", description="Fixed value /1")
+    cac4: str = Field(default="/1", description="Fixed value /1")
+    cac4: str = Field(default="/1", description="Fixed value /1")
 
 
 class ProcessResponse(BaseModel):

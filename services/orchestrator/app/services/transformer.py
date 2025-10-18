@@ -55,7 +55,8 @@ def transform_data(extraction_data: dict) -> TransformedData:
         a17=total_consumption,  # total_consumption (duplicate)
         a18=electro_intensite,  # electro_intensite
         cac1="/Yes",  # Fixed value
-        cac7="/1",  # Fixed value
+        cac4="/1",  # Fixed value
+        cac5="/1",  # Fixed value
     )
 
     logger.info(f"Data transformed successfully: {transformed.model_dump()}")

@@ -14,4 +14,4 @@ def get_openai_client() -> OpenAI:
 
 
 def get_openai_model() -> str:
-    return os.environ.get("OPENAI_MODEL", "gpt-5-mini-2025-08-07")
+    return os.environ.get("OPENAI_MODEL", "gpt-5-2025-08-07")
